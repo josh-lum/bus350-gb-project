@@ -122,4 +122,11 @@ nav a.active {
 .btn-primary:hover {
     background-color: #004c99;
 }
- 
+
+.resource-item {
+    margin-bottom: 20px;
+}
+
+.resource-link {
+    margin-left: 20px;
+}
