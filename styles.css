@@ -130,3 +130,10 @@ nav a.active {
 .resource-link {
     margin-left: 20px;
 }
+
+.center-image {
+    display: block;
+    margin: 20px auto;
+    max-width: 80%; 
+    border-radius: 8px;
+}

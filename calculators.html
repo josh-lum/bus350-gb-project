@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Calculators</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Financial Literacy</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="information.html">Information</a>
+        <a class="active" href="calculators.html">Calculators</a>
+    </nav>
+</header>
+
+<section class="content">
+    <h1>Financial Calculators</h1>
+    <p>Use these tools to help you better understand your finances.</p>
+
+
+    <!-- LOAN PAYMENT CALCULATOR -->
+    <h2>Loan Payment Calculator</h2>
+    <div class="spreadsheet-box">
+        <label>Loan Amount ($):</label><br>
+        <input id="loanAmount" type="number"><br><br>
+
+        <label>Interest Rate (%):</label><br>
+        <input id="loanRate" type="number"><br><br>
+
+        <label>Loan Term (Years):</label><br>
+        <input id="loanYears" type="number"><br><br>
+
+        <button class="btn-primary" onclick="calculateLoan()">Calculate</button>
+
+        <p id="loanResult"></p>
+    </div>
+
+
+    <!-- SAVINGS GROWTH CALCULATOR -->
+    <h2>Savings Growth Calculator</h2>
+    <div class="spreadsheet-box">
+        <label>Initial Amount ($):</label><br>
+        <input id="saveInitial" type="number"><br><br>
+
+        <label>Monthly Contribution ($):</label><br>
+        <input id="saveMonthly" type="number"><br><br>
+
+        <label>Annual Interest Rate (%):</label><br>
+        <input id="saveRate" type="number"><br><br>
+
+        <label>Years:</label><br>
+        <input id="saveYears" type="number"><br><br>
+
+        <button class="btn-primary" onclick="calcSavings()">Calculate</button>
+
+        <p id="saveResult"></p>
+    </div>
+
+
+    <!-- CREDIT UTILIZATION CALCULATOR -->
+    <h2>Credit Utilization Calculator</h2>
+    <div class="spreadsheet-box">
+        <label>Total Credit Limit ($):</label><br>
+        <input id="limit" type="number"><br><br>
+
+        <label>Current Balance ($):</label><br>
+        <input id="balance" type="number"><br><br>
+
+        <button class="btn-primary" onclick="calcUtil()">Calculate</button>
+
+        <p id="utilResult"></p>
+    </div>
+
+</section>
+
+<script>
+/* Loan Payment Calculator */
+function calculateLoan() {
+    let P = parseFloat(document.getElementById("loanAmount").value);
+    let r = parseFloat(document.getElementById("loanRate").value) / 100 / 12;
+    let n = parseFloat(document.getElementById("loanYears").value) * 12;
+
+    if (!P || !r || !n) {
+        document.getElementById("loanResult").innerText = "Please enter all fields.";
+        return;
+    }
+
+    let payment = (r * P) / (1 - Math.pow(1 + r, -n));
+    document.getElementById("loanResult").innerText =
+        "Your monthly payment is: $" + payment.toFixed(2);
+}
+
+
+/* Savings Growth Calculator */
+function calcSavings() {
+    let initial = parseFloat(document.getElementById("saveInitial").value);
+    let monthly = parseFloat(document.getElementById("saveMonthly").value);
+    let rate = parseFloat(document.getElementById("saveRate").value) / 100 / 12;
+    let years = parseFloat(document.getElementById("saveYears").value) * 12;
+
+    if (!initial && initial !== 0 || !monthly || !rate || !years) {
+        document.getElementById("saveResult").innerText = "Please enter all fields.";
+        return;
+    }
+
+    let total = initial;
+    for (let i = 0; i < years; i++) {
+        total += monthly;
+        total *= (1 + rate);
+    }
+
+    document.getElementById("saveResult").innerText =
+        "Future value: $" + total.toFixed(2);
+}
+
+
+/* Credit Utilization Calculator */
+function calcUtil() {
+    let limit = parseFloat(document.getElementById("limit").value);
+    let balance = parseFloat(document.getElementById("balance").value);
+
+    if (!limit || !balance) {
+        document.getElementById("utilResult").innerText = "Please enter all fields.";
+        return;
+    }
+
+    let util = (balance / limit) * 100;
+    document.getElementById("utilResult").innerText =
+        "Your credit utilization is " + util.toFixed(1) + "%";
+}
+</script>
+
+</body>
+</html>
